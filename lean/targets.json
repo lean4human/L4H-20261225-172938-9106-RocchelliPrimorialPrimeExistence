@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0f6ef6feb318316c63bd1d294a3084fb38630d759afd8f4fbf26feb9c367060e",
-      "source": {
-        "revision": "f93b6198041db0319700ee548ed20c6016108367",
-        "path": "README.md",
-        "sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6",
-        "authors": [
-          "Alain Rocchelli"
-        ],
-        "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines five through seven, conjecture that the count is never zero.",
-        "prior_credit": "Alain Rocchelli stated the small divisor conjecture in A394782 and then as positivity in A395412. Carlos Rivera collected the discussion. The report by jomplox gives finite checks through index 478."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nIs $a(n)>0$ for every integer $n\\ge1$?",
@@ -35,7 +23,43 @@
           "title": "每个素数阶乘是否都有使互补因数和为素数的小因数",
           "value": "这要求每个下标都存在合格因数。即使已知累计增长率，也仍有可能出现例外下标。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The initial prime is two. Its only smaller positive divisor is one. The final prime itself is excluded throughout.",
+        "correspondence": {
+          "conclusion": "The number of eligible divisors is nonzero.",
+          "correspondence": "Nonzero cardinality of the natural number count is equivalent to positivity and hence to the existence of a divisor satisfying the strict cutoff and the prime test.",
+          "definitions": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+          "hypotheses": "Every positive integer index.",
+          "reviewer": "site-review-1Ze_Y_SmqA6Al7FhIULUlRBy22oYjBf5PswzsDtCm3Q",
+          "scope": "The initial prime is two. Its only smaller positive divisor is one. The final prime itself is excluded throughout.",
+          "source_statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nIs $a(n)>0$ for every integer $n\\ge1$?"
+        },
+        "dependencies": "Natural primes in increasing order, products, divisibility, integer division and finite cardinalities.",
+        "domains": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+        "evidence": {
+          "audit_sha256": "ab9a5e50590a01f0e882ba39ab873544aa38d0947538eb04bee061b375970029",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5de04e53fa737a16b02405c93b0e1759a0a83a74f669bdb02b884ea6fae934d5"
+        },
+        "nonvacuity": "At index one the allowed divisor one gives three.",
+        "preparer": "site-publication-f93b6198041db0319700ee548ed20c6016108367",
+        "reviewer": "site-review-1Ze_Y_SmqA6Al7FhIULUlRBy22oYjBf5PswzsDtCm3Q",
+        "source_sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6",
+        "target_digest": "0f6ef6feb318316c63bd1d294a3084fb38630d759afd8f4fbf26feb9c367060e"
+      },
+      "source": {
+        "authors": [
+          "Alain Rocchelli"
+        ],
+        "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines five through seven, conjecture that the count is never zero.",
+        "path": "README.md",
+        "prior_credit": "Alain Rocchelli stated the small divisor conjecture in A394782 and then as positivity in A395412. Carlos Rivera collected the discussion. The report by jomplox gives finite checks through index 478.",
+        "revision": "f93b6198041db0319700ee548ed20c6016108367",
+        "sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6"
+      },
+      "state": "ready",
+      "target_digest": "0f6ef6feb318316c63bd1d294a3084fb38630d759afd8f4fbf26feb9c367060e"
     }
   }
 }
