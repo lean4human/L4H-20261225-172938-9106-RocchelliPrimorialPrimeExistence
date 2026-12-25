@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the unique factor is the zeroth Lean prime, which is 2.",
+      "clause": "product",
+      "conclusion": "The Lean product includes the last prime exactly once and excludes every later prime.",
+      "definitions": "The primorial is the product of the first n actual primes under the one-based convention in both languages.",
+      "dependencies": "Mathlib Nat.nth identifies the ordered enumeration of primes and Finset.range enumerates precisely the required indices.",
+      "hypotheses": "The parent claims all use n at least one, either explicitly or through a finite index or inclusive sum.",
+      "nonvacuity": "There are infinitely many primes, so every factor in the specified finite product is defined.",
+      "quantifiers": "For each admitted positive index n, the zero-based prime index runs through exactly 0 to n minus 1.",
+      "scope_and_credit": "The primorial convention is the one used on source lines five and six and in the linked A002110.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary index one gives the surviving candidate the divisor one. At index three the excluded endpoint is 5.",
+      "clause": "cutoff",
+      "conclusion": "The encoded condition is a strict upper bound, so the last prime itself is excluded.",
+      "definitions": "Finset.range of lastPrime enumerates zero through the last prime minus one and the separate positivity guard discards zero.",
+      "dependencies": "Mathlib mem_range identifies list membership with a strict bound, and nth at n minus one implements the correct prime.",
+      "hypotheses": "The input index is positive and the denominator candidate must be positive by the guard in the same filter.",
+      "nonvacuity": "The permitted interval always contains one because the last prime is at least two.",
+      "quantifiers": "The candidate divisor variable ranges over naturals below the last prime at each positive index.",
+      "scope_and_credit": "The strict cutoff occurs in both source descriptions and in the earlier least-divisor formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by positivity, and one is retained by divisibility at every positive index.",
+      "clause": "divisor",
+      "conclusion": "Each admissible squarefree integer is counted as a divisor and every admitted divisor is squarefree.",
+      "definitions": "The positive divisors predicate means d is positive and divides the squarefree product primeProduct n.",
+      "dependencies": "The equivalence follows from squarefree_primorial and Squarefree.dvd_primorial; I independently checked the indexed bridge in Lean.",
+      "hypotheses": "Squarefreeness and the strict cutoff together imply divisibility, since every prime factor of d belongs to the product.",
+      "nonvacuity": "One is a positive divisor of the primorial for every n and is in the allowed range.",
+      "quantifiers": "For each candidate in the finite range this clause tests positive divisibility of the indexed primorial.",
+      "scope_and_credit": "The squarefree formula in A395412 lines five and six is preserved by the divisibility formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At indices one and two this gives 3 and the pair 7,5, agreeing with the published examples.",
+      "clause": "sum",
+      "conclusion": "Mathlib Nat.Prime tests standard primality of the sum. The result counts one term for each qualifying divisor.",
+      "definitions": "The complementary divisor is the exact quotient P_n divided by d, and the candidate is their sum.",
+      "dependencies": "Distinct eligible divisors give distinct sums because equality for distinct divisors would force their product to equal the primorial.",
+      "hypotheses": "The positive-divisor guard guarantees that natural-number division computes an exact quotient rather than a truncated one.",
+      "nonvacuity": "The exact eligible candidates can contain prime sums, as the explicit first row witnesses.",
+      "quantifiers": "For each eligible divisor at each positive index the target tests one candidate sum.",
+      "scope_and_credit": "Source lines five and six separately give the prime-sum function and its distinct-value description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "the first endpoint is included and independently gives the prime 3 from divisor 1. Index zero is outside the conjecture.",
+      "clause": "nonzero",
+      "conclusion": "The conclusion holds exactly if some positive divisor below the last prime yields a prime sum at every positive index.",
+      "definitions": "The conclusion is nonzero natural cardinality of the exact eligible divisor filter, equivalent to strict positivity.",
+      "dependencies": "The strict least-divisor formulation is equivalent by taking the minimum of a finite nonempty candidate set.",
+      "hypotheses": "No finite cutoff, average estimate, extra divisor restriction or hypothesis on n is assumed.",
+      "nonvacuity": "The domain includes every positive integer and early explicit examples show the predicted existence is feasible.",
+      "quantifiers": "Lean quantifies every natural index n subject only to one being at most n.",
+      "scope_and_credit": "Rocchelli proposed the strict bound in A394782 rev. 20 and the count formulation in A395412 rev. 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5de04e53fa737a16b02405c93b0e1759a0a83a74f669bdb02b884ea6fae934d5",
+  "repository": "lean4human/L4H-20261225-172938-9106-RocchelliPrimorialPrimeExistence",
+  "reviewer_operation": "site-review-1Ze_Y_SmqA6Al7FhIULUlRBy22oYjBf5PswzsDtCm3Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the exact original from its counting definition through the nonvanishing conjecture. The Lean statement preserves every positive input and the strictly bounded squarefree divisor rule by an independently checked equivalence. The referenced least-divisor formulation is equivalent and predates the count wording.",
+  "source_digest": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6",
+  "target_id": "proposition"
+}
