@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-th primorial",
+      "id": "product",
+      "lean_fragment": "∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d<prime(n)",
+      "id": "cutoff",
+      "lean_fragment": "Finset.range (lastPrime n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "divisor of P(n)",
+      "id": "divisor",
+      "lean_fragment": "0 < d ∧ d ∣ primeProduct n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d + P(n)/d",
+      "id": "sum",
+      "lean_fragment": "Nat.Prime (primeProduct n / d + d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n) is never equal to 0",
+      "id": "nonzero",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → primeSumCount n ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f93b6198041db0319700ee548ed20c6016108367",
+  "reading": {
+    "en": {
+      "contribution": "This tests existence at every index. Even a cumulative asymptotic would leave open the possibility of exceptional indices.",
+      "credit": "Alain Rocchelli stated the small divisor conjecture in A394782 and then as positivity in A395412. Carlos Rivera collected the discussion. The report by jomplox gives finite checks through index 478.",
+      "motivation": "Can one always split the primorial into factors with prime sum while keeping one factor below the last prime?",
+      "statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nIs $a(n)>0$ for every integer $n\\ge1$?",
+      "title": "Does every primorial admit a small divisor with prime complementary sum?"
+    },
+    "zh": {
+      "contribution": "这要求每个下标都存在合格因数。即使已知累计增长率，也仍有可能出现例外下标。",
+      "credit": "Alain Rocchelli 先在 A394782 中提出小因数猜想，后在 A395412 中将它表述为计数恒正。Carlos Rivera 汇集了相关讨论。jomplox 的报告给出截至下标 478 的有限范围检验。",
+      "motivation": "能否总把素数阶乘写成两个因数的乘积，使其中一个小于最后一个素数且两者之和为素数？",
+      "statement": "设 $p_n$ 是第 $n$ 个素数，其中 $p_1=2$。对 $n\\ge1$，令 $P_n=\\prod_{j=1}^n p_j$。记 $a(n)$ 为满足 $d<p_n$ 且 $P_n/d+d$ 为素数的 $P_n$ 的正因数 $d$ 的个数。\n\n是否对每个整数 $n\\ge1$ 都有 $a(n)>0$？",
+      "title": "每个素数阶乘是否都有使互补因数和为素数的小因数"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-172938-9106-RocchelliPrimorialPrimeExistence",
+  "review_scope": {
+    "boundary_cases": "The initial prime is two. Its only smaller positive divisor is one. The final prime itself is excluded throughout.",
+    "correspondence": {
+      "conclusion": "The number of eligible divisors is nonzero.",
+      "correspondence": "Nonzero cardinality of the natural number count is equivalent to positivity and hence to the existence of a divisor satisfying the strict cutoff and the prime test.",
+      "definitions": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+      "hypotheses": "Every positive integer index.",
+      "reviewer": "site-review-1Ze_Y_SmqA6Al7FhIULUlRBy22oYjBf5PswzsDtCm3Q",
+      "scope": "The initial prime is two. Its only smaller positive divisor is one. The final prime itself is excluded throughout.",
+      "source_statement": "For $n\\ge1$ let $p_n$ be the $n$th prime, with $p_1=2$, and put $P_n=\\prod_{j=1}^n p_j$. Let $a(n)$ count positive divisors $d$ of $P_n$ with $d<p_n$ for which $P_n/d+d$ is prime.\n\nIs $a(n)>0$ for every integer $n\\ge1$?"
+    },
+    "dependencies": "Natural primes in increasing order, products, divisibility, integer division and finite cardinalities.",
+    "domains": "One based prime indices. A product over zero based prime positions gives the same primorial. Every divisor is squarefree because the primes in that product are distinct. Conversely every positive squarefree integer below the last prime divides the product since all its prime factors precede the last prime.",
+    "nonvacuity": "At index one the allowed divisor one gives three.",
+    "preparer": "site-publication-f93b6198041db0319700ee548ed20c6016108367",
+    "reviewer": "site-review-1Ze_Y_SmqA6Al7FhIULUlRBy22oYjBf5PswzsDtCm3Q",
+    "source_sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6",
+    "target_digest": "0f6ef6feb318316c63bd1d294a3084fb38630d759afd8f4fbf26feb9c367060e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alain Rocchelli"
+    ],
+    "locator": "Alain Rocchelli, OEIS A395412, revision forty seven, lines five through seven, conjecture that the count is never zero.",
+    "path": "README.md",
+    "prior_credit": "Alain Rocchelli stated the small divisor conjecture in A394782 and then as positivity in A395412. Carlos Rivera collected the discussion. The report by jomplox gives finite checks through index 478.",
+    "revision": "f93b6198041db0319700ee548ed20c6016108367",
+    "sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6"
+  },
+  "source_digest": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6",
+  "sources": {
+    "README.md": {
+      "sha256": "159dcfae1147302703075629a31e8a692239aa04bec3dab0d5cfce25fadb78f6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\nimport Mathlib.Data.Finset.Range\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nnoncomputable def lastPrime (n : ℕ) : ℕ :=\n  Nat.nth Nat.Prime (n - 1)\n\nnoncomputable def primeProduct (n : ℕ) : ℕ :=\n  ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i\n\nnoncomputable def primeSumCount (n : ℕ) : ℕ :=\n  ((Finset.range (lastPrime n)).filter fun d =>\n    0 < d ∧ d ∣ primeProduct n ∧ Nat.Prime (primeProduct n / d + d)).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → primeSumCount n ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "0f6ef6feb318316c63bd1d294a3084fb38630d759afd8f4fbf26feb9c367060e"
+  },
+  "target_id": "proposition"
+}
